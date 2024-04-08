@@ -52,10 +52,6 @@ class SATLearner:
         self.sol[abs(literal)] *= -1
 
     def normalize_breaks(self, x):
-        #return np.minimum(x, 5)/5
-        return x/5
-
-    def normalize_breaks2(self, x):
         x = np.minimum(x, 5)
         return np.log(x + 1)/np.log(6)
 
@@ -71,7 +67,7 @@ class SATLearner:
                 if self.true_lit_count[index] == 1:
                     broken_count += 1
             breaks[i] = broken_count
-        breaks = self.normalize_breaks2(breaks)
+        breaks = self.normalize_breaks(breaks)
         in_last_10 = np.array([int(v in self.last_10) for v in variables]) 
         age = np.array([self.age[v] for v in variables])/(self.flips)
         age2 = np.array([self.age2[v] for v in variables])/(self.flips)
@@ -163,7 +159,7 @@ class SATLearner:
         return literal
 
 class WalkSATLN(SATLearner):
-    def __init__(self, policy, noise_policy,  train_noise=False, max_tries=10, max_flips=10000, p=0.5, discount=0.5):
+    def __init__(self, policy, noise_policy, train_noise=False, max_tries=10, max_flips=10000, p=0.5, discount=0.5):
         super().__init__(policy, noise_policy, train_noise, max_flips, p)
         self.max_tries = max_tries
         self.discount = discount

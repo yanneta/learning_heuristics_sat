@@ -31,6 +31,7 @@ class WalkSAT:
         return true_lit_count
 
     def select_literal(self, unsat_clause, occur_list):
+        #print(unsat_clause)
         broken_min = float('inf')
         min_breaking_lits = []
         nonrandom_selection = False
