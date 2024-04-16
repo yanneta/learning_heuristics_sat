@@ -75,6 +75,9 @@ def main(args):
     policy = Net2(input_features=5)
     optimizer = optim.AdamW(policy.parameters(), lr=args.lr/3, weight_decay=1e-5)
 
+    critic = Net2(input_features=5)
+    optimizer_c = optim.AdamW(critic.parameters(), lr=args.lr/3, weight_decay=1e-5)
+
     if args.warm_up > 0:
         train_warm_up(policy, optimizer, train_ds)
     ls = WalkSATLN(policy, args.max_tries, args.max_flips, discount=args.discount, p=p)

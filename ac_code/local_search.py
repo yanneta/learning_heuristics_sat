@@ -116,7 +116,7 @@ class SATLearner:
             self.last_10.insert(0, v)
             self.last_10 = self.last_10[:10]
         
-        return literal, log_prob, log_prob_p
+        return literal, log_prob
 
     def update_stats(self, f, literal):
         v = abs(literal)
@@ -198,7 +198,7 @@ class WalkSATLN(SATLearner):
             self.flips += 1
             indeces = np.random.choice(unsat_clause_indices, 1)
             list_literals = f.clauses[indeces[0]] 
-            literal, log_prob, log_prob_p = self.select_literal(f, list_literals)
+            literal, log_prob = self.select_literal(f, list_literals)
             self.update_stats(f, literal)
             log_probs.append(log_prob)
         return sat, self.flips, log_probs
@@ -225,7 +225,7 @@ class WalkSATLN(SATLearner):
             sat, flips, log_probs = self.generate_episode_reinforce(f)
             all_flips.append(flips)
             if sat and flips > 0 and not all(map(lambda x: x is None, log_probs)):
-                loss, loss_p = self.reinforce_loss(log_probs)
+                loss = self.reinforce_loss(log_probs)
                 losses.append(loss)
             sats.append(sat)    
         if losses:
